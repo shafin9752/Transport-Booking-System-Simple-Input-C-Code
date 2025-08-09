@@ -1,0 +1,110 @@
+#include <stdio.h>
+#include <string.h>
+
+struct reg {
+    int uid;
+    char name[25];
+    char email[40];
+    char password[10];
+};
+
+struct addtransport {
+    int transid;
+    char type[10];
+    char route[100];
+    int totalseats;
+    int availableseats;
+};
+
+struct booking {
+    int bookingID;
+    int userID;
+    char Type[10];
+    char Route[100];
+    int bookingseat;
+    char bookingDate[20];
+};
+
+int main() {
+    struct reg user;
+    struct addtransport Tadd;
+    struct booking Booking;
+    int k = 0;
+
+    printf(" Registration Process Starting \n");
+    printf("Enter UserID: ");
+    scanf("%d", &user.uid);
+    getchar();
+    printf("Enter name: ");
+    fgets(user.name, sizeof(user.name), stdin);
+    user.name[strcspn(user.name, "\n")] = '\0';
+
+    printf("Enter email: ");
+    fgets(user.email, sizeof(user.email), stdin);
+    user.email[strcspn(user.email, "\n")] = '\0';
+
+    printf("Enter password: ");
+    fgets(user.password, sizeof(user.password), stdin);
+    user.password[strcspn(user.password, "\n")] = '\0';
+
+    printf("\n Add Transport For Booking \n");
+    printf("Enter Transport ID: ");
+    scanf("%d", &Tadd.transid);
+    getchar();
+    printf("Enter Transport Type: ");
+    fgets(Tadd.type, sizeof(Tadd.type), stdin);
+    Tadd.type[strcspn(Tadd.type, "\n")] = '\0';
+
+    printf("Enter Route: ");
+    fgets(Tadd.route, sizeof(Tadd.route), stdin);
+    Tadd.route[strcspn(Tadd.route, "\n")] = '\0';
+
+
+
+    printf("Enter Total seats: ");
+    scanf("%d", &Tadd.totalseats);
+
+    printf("Enter Available seats: ");
+    scanf("%d", &Tadd.availableseats);
+
+
+
+    printf("\n  Seat Booking  \n");
+    Booking.bookingID = 5001;
+    Booking.userID = user.uid;
+    getchar();
+    printf("Enter Transport Type: ");
+    fgets(Booking.Type, sizeof(Booking.Type), stdin);
+    Booking.Type[strcspn(Booking.Type, "\n")] = '\0';
+
+    printf("Enter Route: ");
+    fgets(Booking.Route, sizeof(Booking.Route), stdin);
+    Booking.Route[strcspn(Booking.Route, "\n")] = '\0';
+
+    printf("Enter booking seat number: ");
+    scanf("%d", &Booking.bookingseat);
+    getchar();
+    if (Booking.bookingseat <= Tadd.availableseats) {
+
+        printf("Enter booking date: ");
+        fgets(Booking.bookingDate, sizeof(Booking.bookingDate), stdin);
+        Booking.bookingDate[strcspn(Booking.bookingDate, "\n")] = '\0';
+
+        printf("\n Booking successful!!\n");
+        k = 1;
+    } else {
+        printf(" Not enough seats \n");
+    }
+
+    if (k == 1) {
+        printf("\n E-Ticket \n");
+        printf("Passenger Name: %s\n", user.name);
+        printf("Email: %s\n", user.email);
+        printf("Route: %s\n", Booking.Route);
+        printf("Transport Type: %s\n", Booking.Type);
+        printf("Seats Booked: %d\n", Booking.bookingseat);
+        printf("Booking Date: %s\n", Booking.bookingDate);
+    }
+
+    return 0;
+}
